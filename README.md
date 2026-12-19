@@ -1,6 +1,6 @@
 <p align="right"><b>English</b> · <a href="README.zh-CN.md">简体中文</a></p>
 
-<a href="https://coco-nav.github.io/">
+<a href="https://sii-esilab.github.io/coco/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/coco-still.webp">
     <img src="docs/media/coco.webp" width="100%" alt="CoCo · Code of Conduct — a robot navigating around people, a cyclist, a traffic light and roadworks">
@@ -10,7 +10,7 @@
 <h2 align="center">Code-Only Policies for Embodied Urban Navigation</h2>
 
 <p align="center">
-  <a href="https://coco-nav.github.io/"><img src="docs/media/icons/globe.svg" height="17" width="17" alt="" align="absmiddle">&nbsp;Site</a> &nbsp; <a href="https://coco-nav.github.io/assets/papers/CoCo.pdf"><img src="docs/media/icons/file.svg" height="17" width="17" alt="" align="absmiddle">&nbsp;Paper</a> &nbsp; <a href="https://coco-nav.github.io/#runs"><img src="docs/media/icons/play.svg" height="17" width="17" alt="" align="absmiddle">&nbsp;Runs</a> &nbsp; <a href="https://coco-nav.github.io/#play"><img src="docs/media/icons/pad.svg" height="17" width="17" alt="" align="absmiddle">&nbsp;Play</a> &nbsp; <a href="docs/en/index.md"><img src="docs/media/icons/page.svg" height="17" width="17" alt="" align="absmiddle">&nbsp;Docs</a>
+  <a href="https://sii-esilab.github.io/coco/"><img src="docs/media/icons/globe.svg" height="17" width="17" alt="" align="absmiddle">&nbsp;Site</a> &nbsp; <a href="https://sii-esilab.github.io/coco/#resources"><img src="docs/media/icons/file.svg" height="17" width="17" alt="" align="absmiddle">&nbsp;Paper</a> &nbsp; <a href="https://sii-esilab.github.io/coco/#runs"><img src="docs/media/icons/play.svg" height="17" width="17" alt="" align="absmiddle">&nbsp;Runs</a> &nbsp; <a href="https://sii-esilab.github.io/coco/#play"><img src="docs/media/icons/pad.svg" height="17" width="17" alt="" align="absmiddle">&nbsp;Play</a> &nbsp; <a href="docs/en/index.md"><img src="docs/media/icons/page.svg" height="17" width="17" alt="" align="absmiddle">&nbsp;Docs</a>
 </p>
 
 A cyclist crosses just as the light turns green. **CoCo** waits at the curb until the cyclist passes. Its [34 Python skills](docs/en/skills.md) share a view of the street and adjust speed, clearance and lateral position together. A local planner turns those decisions into motion, with no language model in the control loop.
@@ -32,7 +32,7 @@ On Linux, start with Python 3.11 or 3.12, Node.js 20+ and Git LFS. This CPU exam
 
 ```bash
 git lfs install
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/CoCo-Nav/CoCo.git
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/SII-ESILab/CoCo.git
 cd CoCo
 python3 -m venv .venv
 source .venv/bin/activate
@@ -49,12 +49,12 @@ python examples/first_episode.py
 
 ## <img src="docs/media/icons/map.svg" height="25" width="25" alt="" align="absmiddle"> Explore CityNav
 
-**CityNav** spans **2,800 tasks** across 134 scenes, three levels of route guidance and ten visual styles. The [one-minute FPV tour](https://coco-nav.github.io/#citynav) opens on three native UE5 maps and continues through procedural streets, from the waterfront to a rainy night market.
+**CityNav** spans **2,800 tasks** across 134 scenes, three levels of route guidance and ten visual styles. The [one-minute FPV tour](https://sii-esilab.github.io/coco/#citynav) opens on three native UE5 maps and continues through procedural streets, from the waterfront to a rainy night market.
 
 <table>
   <tr>
     <td align="center" width="33%">
-      <a href="https://coco-nav.github.io/?tour=downtown#citynav">
+      <a href="https://sii-esilab.github.io/coco/?tour=downtown#citynav">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/citynav/downtown.webp">
           <img src="docs/media/citynav/downtown-tour.webp" width="100%" alt="From a downtown intersection to a sidewalk café">
@@ -63,7 +63,7 @@ python examples/first_episode.py
       </a>
     </td>
     <td align="center" width="33%">
-      <a href="https://coco-nav.github.io/?tour=jiading#citynav">
+      <a href="https://sii-esilab.github.io/coco/?tour=jiading#citynav">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/citynav/jiading.webp">
           <img src="docs/media/citynav/jiading-tour.webp" width="100%" alt="Passing a bus on a tree-lined street after rain">
@@ -72,7 +72,7 @@ python examples/first_episode.py
       </a>
     </td>
     <td align="center" width="33%">
-      <a href="https://coco-nav.github.io/?tour=campus#citynav">
+      <a href="https://sii-esilab.github.io/coco/?tour=campus#citynav">
         <picture>
           <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/citynav/campus.webp">
           <img src="docs/media/citynav/campus-tour.webp" width="100%" alt="Descending toward a campus roundabout and crosswalk">
@@ -108,7 +108,7 @@ The [ABotN-Bench adapter](docs/en/abotn.md) runs the same skill library in 3D Ga
 
 | [PointBench · Indoor](docs/en/abotn.md) | [PointBench · Outdoor](docs/en/abotn.md) | [POIBench · Entrance](docs/en/abotn.md) |
 | :---: | :---: | :---: |
-| [![An indoor hallway](docs/media/abotn/point-indoor.webp)](https://coco-nav.github.io/#runs) | [![A city intersection](docs/media/abotn/point-outdoor.webp)](https://coco-nav.github.io/#runs) | [![A storefront entrance](docs/media/abotn/poi-entrance.webp)](https://coco-nav.github.io/#runs) |
+| [![An indoor hallway](docs/media/abotn/point-indoor.webp)](https://sii-esilab.github.io/coco/#runs) | [![A city intersection](docs/media/abotn/point-outdoor.webp)](https://sii-esilab.github.io/coco/#runs) | [![A storefront entrance](docs/media/abotn/poi-entrance.webp)](https://sii-esilab.github.io/coco/#runs) |
 
 ## <img src="docs/media/icons/stack.svg" height="25" width="25" alt="" align="absmiddle"> Repository guide
 

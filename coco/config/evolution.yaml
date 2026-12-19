@@ -1,0 +1,28 @@
+# 离线代码技能库进化配置
+vllm:
+  base_url: "http://127.0.0.1:8000/v1"
+  model: "coap-architect"
+  temperature: 0.25
+  max_tokens: 1100
+  timeout_s: 240.0
+
+evolution:
+  iterations: 6
+  workers: 6
+  max_repair_attempts: 3
+  # 训练集用于生成修改，独立验证集用于检查收益和退化
+  train_episodes_per_iter: 12
+  val_anchor_episodes: 10
+  rendered_endpoint: null     # 若传入 http://127.0.0.1:8771 则连同真实渲染 RGB 一并采样进化
+  method: null                # 自动根据 episode 前缀选择 city-native / city-ue
+  seed_base: 1729
+  objective_weights:
+    success_rate: 100.0
+    mean_score: 0.55
+    spl: 12.0
+    critical_rate: -20.0
+    personal_space_ps: -6.0
+    group_intrusions: -9.0
+    timeout_rate: -15.0
+  min_val_gain: 0.25
+  max_regression_count: 0

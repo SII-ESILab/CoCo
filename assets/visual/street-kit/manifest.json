@@ -1,0 +1,246 @@
+{
+  "apartments": {
+    "dimensions": [
+      6.660000801086426,
+      6.660000324249268,
+      10.449999809265137
+    ],
+    "triangles": 113329,
+    "file": "apartments.usdc"
+  },
+  "corner-apartments": {
+    "dimensions": [
+      9.65999984741211,
+      6.660000801086426,
+      13.449999809265137
+    ],
+    "triangles": 188083,
+    "file": "corner-apartments.usdc"
+  },
+  "rowhouses": {
+    "dimensions": [
+      9.65999984741211,
+      6.660000801086426,
+      7.450000286102295
+    ],
+    "triangles": 96784,
+    "file": "rowhouses.usdc"
+  },
+  "tree": {
+    "dimensions": [
+      4.74666166305542,
+      4.816953182220459,
+      5.022371768951416
+    ],
+    "triangles": 95770,
+    "file": "../urban-kit/tree-island.usdc",
+    "leafCards": 44168,
+    "leafMaterial": "island_tree_01_leaves"
+  },
+  "bench": {
+    "dimensions": [
+      2.45219087600708,
+      0.6703939437866211,
+      0.8669141530990601
+    ],
+    "triangles": 12500,
+    "file": "bench.usdc"
+  },
+  "bin": {
+    "dimensions": [
+      0.7780094742774963,
+      0.556289792060852,
+      0.9061599969863892
+    ],
+    "triangles": 6428,
+    "file": "bin.usdc"
+  },
+  "lamp": {
+    "dimensions": [
+      0.4399999976158142,
+      0.9449999928474426,
+      4.730000019073486
+    ],
+    "triangles": 664,
+    "file": "../urban-kit/streetlamp.usdc"
+  },
+  "tree2": {
+    "dimensions": [
+      4.110925674438477,
+      4.067668914794922,
+      3.404395341873169
+    ],
+    "triangles": 64752,
+    "file": "../urban-kit/tree-island-2.usdc",
+    "leafCards": 29781,
+    "leafMaterial": "island_tree_02_leaves"
+  },
+  "hydrant": {
+    "dimensions": [
+      0.25,
+      0.28,
+      0.8
+    ],
+    "triangles": 5000,
+    "file": "../urban-kit/hydrant.usdc"
+  },
+  "fern": {
+    "dimensions": [
+      0.99,
+      0.89,
+      0.43
+    ],
+    "triangles": 4000,
+    "file": "../urban-kit/fern.usdc"
+  },
+  "ac_unit": {
+    "dimensions": [
+      0.8,
+      0.37,
+      0.93
+    ],
+    "triangles": 4000,
+    "file": "../urban-kit/ac-unit.usdc"
+  },
+  "planter": {
+    "dimensions": [
+      0.7011570334434509,
+      0.6573866009712219,
+      0.8411787152290344
+    ],
+    "triangles": 69806,
+    "file": "planter.usdc"
+  },
+  "bus_shelter": {
+    "dimensions": [
+      3.460000514984131,
+      1.6000001430511475,
+      2.565000057220459
+    ],
+    "triangles": 288,
+    "file": "../urban-kit/bus_shelter.usdc"
+  },
+  "market_stall": {
+    "dimensions": [
+      2.8519999980926514,
+      1.9695746898651123,
+      2.53769588470459
+    ],
+    "triangles": 1908,
+    "file": "../urban-kit/market_stall.usdc"
+  },
+  "cafe_table": {
+    "dimensions": [
+      1.899999976158142,
+      1.899999976158142,
+      2.4700000286102295
+    ],
+    "triangles": 556,
+    "file": "../urban-kit/cafe_table.usdc"
+  },
+  "kiosk": {
+    "dimensions": [
+      2.7400002479553223,
+      2.0471999645233154,
+      2.630000114440918
+    ],
+    "triangles": 216,
+    "file": "../urban-kit/kiosk.usdc"
+  },
+  "bike_rack": {
+    "dimensions": [
+      2.0999999046325684,
+      1.4860340356826782,
+      0.92249995470047
+    ],
+    "triangles": 1124,
+    "file": "../urban-kit/bike_rack.usdc"
+  },
+  "bollard": {
+    "dimensions": [
+      0.23000000417232513,
+      0.23000000417232513,
+      0.8519999980926514
+    ],
+    "triangles": 268,
+    "file": "../urban-kit/bollard.usdc"
+  },
+  "utility_box": {
+    "dimensions": [
+      0.9800001382827759,
+      0.5800000429153442,
+      1.410000205039978
+    ],
+    "triangles": 144,
+    "file": "../urban-kit/utility_box.usdc"
+  },
+  "traffic_cone": {
+    "dimensions": [
+      0.36000001430511475,
+      0.36000001430511475,
+      0.7199999690055847
+    ],
+    "triangles": 272,
+    "file": "../urban-kit/traffic_cone.usdc"
+  },
+  "barricade": {
+    "dimensions": [
+      2.002000093460083,
+      0.5429619550704956,
+      1.1897505521774292
+    ],
+    "triangles": 392,
+    "file": "../urban-kit/barricade.usdc"
+  },
+  "container": {
+    "dimensions": [
+      4.0,
+      2.4639997482299805,
+      2.4200000762939453
+    ],
+    "triangles": 452,
+    "file": "../urban-kit/container.usdc"
+  },
+  "shop_board": {
+    "dimensions": [
+      0.5400000810623169,
+      0.41310474276542664,
+      0.8890135288238525
+    ],
+    "triangles": 144,
+    "file": "../urban-kit/shop_board.usdc"
+  },
+  "treeStreet": {
+    "dimensions": [
+      4.74666166305542,
+      4.816953182220459,
+      5.022371768951416
+    ],
+    "triangles": 36878,
+    "file": "../urban-kit/treeStreet.usdc",
+    "leafCards": 14722,
+    "leafMaterial": "island_tree_01_leaves"
+  },
+  "treeStreet2": {
+    "dimensions": [
+      4.110925674438477,
+      4.067668914794922,
+      3.404395341873169
+    ],
+    "triangles": 25044,
+    "file": "../urban-kit/treeStreet2.usdc",
+    "leafCards": 9927,
+    "leafMaterial": "island_tree_02_leaves"
+  },
+  "grove": {
+    "dimensions": [
+      4.110925674438477,
+      4.067668914794922,
+      3.404395341873169
+    ],
+    "triangles": 9444,
+    "file": "../urban-kit/grove.usdc",
+    "leafCards": 2127,
+    "leafMaterial": "island_tree_02_leaves"
+  }
+}

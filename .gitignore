@@ -1,0 +1,44 @@
+# Python and JavaScript environments
+__pycache__/
+*.py[cod]
+.venv*/
+.uv/
+*.egg-info/
+node_modules/
+build/
+dist/
+/index.html
+.ruff_cache/
+.pytest_cache/
+.coverage*
+htmlcov/
+.mypy_cache/
+*.so
+*.dylib
+*.dll
+*.o
+# Local datasets, simulator builds, models and runs
+.eden/
+.cache/
+artifacts/
+results/
+runs/
+checkpoints/
+*.safetensors
+*.onnx
+*.ckpt
+*.pt
+*.pth
+*.log
+*.pid
+*.tmp
+# Local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+.idea/
+.vscode/
+.DS_Store

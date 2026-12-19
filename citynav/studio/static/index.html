@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CoCo 城市社交导航实时测试台</title>
+<link rel="stylesheet" href="/studio-assets/studio.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-logo">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round">
+        <path d="M4 19 C 4 10, 11 15, 12 10 C 13 5, 20 11, 20 4"/>
+        <circle cx="4" cy="19" r="2" fill="#fff"/>
+        <circle cx="20" cy="4" r="2" fill="#fff"/>
+      </svg>
+    </div>
+    <div>
+      <h1>CoCo · 城市社交导航测试台 <span class="pill cyan" id="hdr-skills">Skill library</span></h1>
+      <p>RGB-D · LiDAR · IMU · GPS · 轨迹规划与技能调度</p>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <button type="button" data-language></button>
+    <span class="pill" id="led-ue"><span class="dot"></span>UE5 渲染</span>
+    <span class="pill" id="led-vlm"><span class="dot"></span>本地 vLLM</span>
+    <span class="pill" id="led-ws"><span class="dot"></span>WS 连接</span>
+  </div>
+</header>
+
+<main>
+  <!-- Left Workspace -->
+  <div class="left-col">
+    <!-- Dual Viewport: UE5 RGB + Live BEV Vector Field -->
+    <div class="viewports">
+      <!-- UE5 First-Person Camera -->
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title"><span class="dot on"></span><span id="camera-title">第一视角 RGB</span></div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <span class="pill cyan" id="hud-fps">-- FPS</span>
+            <span class="pill emerald" id="hud-mode-pill">CODE-ONLY</span>
+            <button class="btn sm" id="btn-toggle-boxes">开放检测框: 开</button>
+            <button class="btn sm" id="btn-toggle-depth">Depth 画中画</button>
+          </div>
+        </div>
+        <div class="cam-stage">
+          <img id="rgb-img" alt="UE5 Street View" decoding="async" style="display:none;" />
+          <img class="semantic-overlay" id="semantic-overlay" alt="" hidden />
+          <canvas id="rgb-overlay"></canvas>
+          <div class="view-track-legend" id="view-track-legend" hidden>
+            <span style="--point-color:#fbbf24">路线目标</span><span style="--point-color:#38bdf8">策略轨迹</span>
+            <span style="--point-color:#34d399">跟踪航点</span>
+          </div>
+          <span id="frame-hold" class="pill amber frame-hold" hidden>快速评测 · 预览暂停</span>
+          <div class="cam-busy-overlay" id="cam-busy-overlay" hidden>
+            <div class="cam-busy-spinner"></div>
+            <div class="cam-busy-stage" id="busy-stage-text">正在加载场景与策略…</div>
+            <div class="cam-busy-timer" id="busy-timer">已耗时 0.0 s · 后端处理中</div>
+          </div>
+          <div class="cam-infer-pill" id="cam-infer-pill" hidden>
+            <span class="mini-spin"></span>
+            <span id="infer-pill-text">策略推理中…</span>
+          </div>
+          <div class="cam-placeholder" id="cam-placeholder">
+            选择左侧/右侧场景并点击 <strong>「加载任务」</strong> 即可接入 UE5 实时写实渲染与纯传感器闭环
+          </div>
+          <div class="hud-top-left">
+            <span class="pill cyan" id="hud-ep">native-01-s01</span>
+            <span class="pill" id="hud-guidance">精准引导</span>
+            <span class="pill emerald" id="hud-nav-turn">NAV: 直行</span>
+            <span class="pill" id="hud-tl">SIGNAL: NONE</span>
+          </div>
+          <div class="depth-pip" id="depth-pip">
+            <img id="depth-img" alt="Metric Depth" />
+            <span>METRIC DEPTH (144×256)</span>
+          </div>
+          <div class="shield-banner" id="shield-banner">SAFETY SHIELD ACTIVE</div>
+          <div class="hud-bottom">
+            <div class="hud-box" id="hud-skill-box">SKILL: ManifoldCruiseSkill</div>
+            <div class="hud-box" id="hud-kin-box">v=0.00 m/s · thr=0.00 · turn=0.00</div>
+          </div>
+        </div>
+        <div class="tele-strip">
+          <div class="tele-item"><span>当前速度</span><strong id="t-speed">0.00 m/s</strong></div>
+          <div class="tele-item"><span>单步耗时</span><strong id="t-ms">0.0 ms</strong></div>
+          <div class="tele-item"><span>横向偏移 d</span><strong id="t-d">0.00 m</strong></div>
+          <div class="tele-item"><span>前瞻曲率 κ</span><strong id="t-kappa">0.000</strong></div>
+          <div class="tele-item"><span>左/右净空</span><strong id="t-clear">-- / -- m</strong></div>
+          <div class="tele-item"><span>剩余路程</span><strong id="t-rem">-- m</strong></div>
+        </div>
+      </div>
+
+      <!-- Live BEV Vector Field & Pure-Sensor Perception Canvas -->
+      <div class="card">
+        <div class="card-hd">
+          <div class="card-title"><span class="dot on" style="background:var(--cyan);box-shadow:0 0 8px var(--cyan);"></span><span id="bev-title">实时俯视 · LiDAR 与规划</span></div>
+          <div style="display:flex;gap:5px;align-items:center;">
+            <button class="btn sm" id="btn-bev-zoom-in">+</button>
+            <button class="btn sm" id="btn-bev-zoom-out">-</button>
+            <button class="btn sm" id="btn-bev-heading">车头朝上</button>
+          </div>
+        </div>
+        <div class="bev-stage">
+          <canvas id="bev-canvas"></canvas>
+          <div class="bev-legend" id="bev-coap-legend">
+            <div><span class="swatch" style="background:#38bdf8;height:4px;"></span>最优光滑规划弧线</div>
+            <div><span class="swatch" style="background:rgba(56,189,248,0.45);height:2px;"></span>候选可行轨迹簇 (Lattice)</div>
+            <div><span class="swatch" style="background:#34d399;height:4px;"></span>机器人实际轨迹</div>
+            <div><span class="swatch" style="background:#22d3ee;"></span>2D LiDAR 实时点云</div>
+            <div><span class="swatch" style="background:#fbbf24;"></span>前视可见动态目标</div>
+            <div><span class="swatch" style="background:#fb7185;"></span>障碍 / 不可行弧线 / 急弯</div>
+          </div>
+          <div class="bev-controls">
+            <label class="pill" style="cursor:pointer;"><input type="checkbox" id="chk-lattice" checked style="margin-right:4px;">轨迹簇</label>
+            <label class="pill" style="cursor:pointer;"><input type="checkbox" id="chk-arrows" style="margin-right:4px;">矢量场</label>
+            <label class="pill" style="cursor:pointer;"><input type="checkbox" id="chk-lidar" checked style="margin-right:4px;">LiDAR</label>
+            <label class="pill" style="cursor:pointer;"><input type="checkbox" id="chk-rings" checked style="margin-right:4px;">安全圈</label>
+            <label class="pill" style="cursor:pointer;"><input type="checkbox" id="chk-groups" checked style="margin-right:4px;">人群簇</label>
+          </div>
+          <div class="district-minimap-box" id="district-minimap-box" hidden>
+            <div class="district-minimap-hd">
+              <span id="mm-title">街区导航 BEV</span>
+              <div class="mm-btns">
+                <button type="button" id="btn-mm-mode" title="切换街区全景 / 跟随放大">全景</button>
+                <button type="button" id="btn-mm-size" title="展开 / 收起街区小地图">⤢</button>
+              </div>
+            </div>
+            <div class="district-minimap-wrap">
+              <canvas id="district-minimap"></canvas>
+              <span class="mm-compass">N</span>
+              <span class="mm-coords" id="mm-coords">余 -- m</span>
+            </div>
+          </div>
+        </div>
+        <div class="tele-strip">
+          <div class="tele-item"><span>跟踪动态体</span><strong id="t-agents">0</strong></div>
+          <div class="tele-item"><span>识别群组</span><strong id="t-groups">0</strong></div>
+          <div class="tele-item"><span>卡滞计时</span><strong id="t-stuck">0.0 s</strong></div>
+          <div class="tele-item"><span>抓地估计</span><strong id="t-grip">1.00</strong></div>
+          <div class="tele-item"><span>雷达丢点</span><strong id="t-drop">0%</strong></div>
+          <div class="tele-item"><span>仿真时钟</span><strong id="t-simt">0.0 s</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Panel: Live Code-Only Supervisor & Interactive Skill Library IDE -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title">
+          <span id="workspace-title">策略工作台</span>
+        </div>
+        <div class="tabs" id="coap-tabs">
+          <button class="tab-btn active" data-tab="live">实时激活技能源码</button>
+          <button class="tab-btn" data-tab="editor">技能库浏览与 AST 热编辑</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <section id="strategy-diagnostics" class="decision-grid" hidden>
+          <div class="decision-main">
+            <div class="decision-header"><h3 id="decision-name"></h3><span id="decision-input"></span></div>
+            <div id="decision-message" class="decision-value"></div>
+            <div class="decision-facts" id="decision-facts"></div>
+            <div id="decision-instruction-row" hidden>
+              <div class="decision-label">路线指令</div>
+              <p class="decision-value" id="decision-instruction"></p>
+            </div>
+            <div id="decision-summary-row" hidden>
+              <div class="decision-label">决策摘要</div>
+              <p class="decision-value" id="decision-summary"></p>
+            </div>
+            <details id="decision-raw-row" class="decision-raw" hidden>
+              <summary>模型输出与工具参数</summary>
+              <pre id="decision-raw"></pre>
+            </details>
+          </div>
+          <div class="decision-side">
+            <div class="decision-label" id="decision-timing"></div>
+            <ol class="decision-flow" id="decision-flow"></ol>
+            <img class="sample-video" id="tool-map" alt="NavHarness 工具返回的 LiDAR 地图" hidden />
+            <div class="evidence-links" id="evidence-links"></div>
+            <video id="sample-video" class="sample-video" controls playsinline preload="none" hidden></video>
+          </div>
+        </section>
+        <!-- Tab 1: Live Executing Skill -->
+        <div id="tab-live" class="code-grid">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;gap:8px;flex-wrap:wrap;">
+              <div class="skill-cascade" id="fired-cascade" style="margin-bottom:0;">
+                <span class="pill cyan">ManifoldCruiseSkill</span>
+              </div>
+              <span class="pill emerald" id="active-mode-badge">CRUISE_ON_MANIFOLD</span>
+            </div>
+            <p class="decision-value" id="live-plan-reason" hidden></p>
+            <pre class="code-view" id="live-code-view">…</pre>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div>
+              <div style="font-size:11px;color:var(--text-1);margin-bottom:6px;font-weight:600;">当前下发矢量场参数</div>
+              <div class="param-chips" id="field-param-chips"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Skill Library Browser & Live AST Editor -->
+        <div id="tab-editor" class="code-grid" style="display:none;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong id="ed-title" style="font-size:12px;color:var(--cyan);font-family:var(--font-mono);">选择右侧技能进行查看或在线编辑</strong>
+              <div style="display:flex;gap:6px;">
+                <button class="btn sm primary" id="btn-save-skill">AST 校验并热更新</button>
+              </div>
+            </div>
+            <textarea class="code-editor" id="skill-editor-box" spellcheck="false"></textarea>
+            <div id="editor-msg" style="margin-top:6px;font-family:var(--font-mono);font-size:11px;color:var(--text-1);"></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:11px;font-weight:600;color:var(--text-1);">Python 技能库</span>
+              <button class="btn sm" id="btn-refresh-skills">刷新</button>
+            </div>
+            <div class="skill-list" id="skill-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Control Dock -->
+  <aside class="right-col">
+    <!-- Mission & Execution Control -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title">任务控制与推理模式</div>
+        <span class="pill" id="run-status-pill">IDLE</span>
+      </div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <label class="fld" id="lbl-group">场景分组（训练 / 验证 / 测试）</label>
+          <select id="sel-group">
+            <option value="train">训练集</option>
+            <option value="validation">验证集</option>
+            <option value="test" selected>测试集</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <div>
+            <label class="fld" for="flt-layout">布局 / 后端</label>
+            <select id="flt-layout"><option value="all">全部布局</option></select>
+          </div>
+          <div>
+            <label class="fld" for="flt-diff">难度 / 引导</label>
+            <select id="flt-diff">
+              <option value="all">全部难度与引导</option>
+              <option value="diff:easy">简单 (Easy)</option>
+              <option value="diff:medium">中等 (Medium)</option>
+              <option value="diff:hard">困难 (Hard)</option>
+              <option value="diff:extreme">极限 (Extreme)</option>
+              <option value="guid:waypoint-only">Track A · 路口合法航点 (Macro)</option>
+              <option value="guid:coarse">Track B · BEV走廊+地图 (6.5m)</option>
+              <option value="guid:precise">Track C · 精确参考路线 (1.8m)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld" for="flt-look">风格 / 天气</label>
+            <select id="flt-look"><option value="all">全部风格</option></select>
+          </div>
+          <div>
+            <label class="fld" for="flt-rule">规则 / 任务</label>
+            <select id="flt-rule">
+              <option value="all">全部规则</option>
+              <option value="signal">信控红绿灯 (Signal)</option>
+              <option value="stop">停牌停稳 (Stop Sign)</option>
+              <option value="guard">学区护导 (Guard)</option>
+              <option value="yield">无灯让行 (Yield)</option>
+              <option value="work-zone">施工禁行 (Work Zone)</option>
+              <option value="loading-zone">装卸禁区 (Loading)</option>
+              <option value="cycle-lane">非机动车道 (Cycle Lane)</option>
+              <option value="social">社交交互 (Social)</option>
+              <option value="track-a">Track A · 路口航点 (Macro)</option>
+              <option value="track-b">Track B · BEV走廊图 (Map)</option>
+              <option value="track-c">Track C · 社交精确路线</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="fld" id="lbl-episode">任务</label>
+          <select id="sel-episode"></select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label class="fld">机器人机型</label>
+            <select id="sel-robot">
+              <option value="go2">Go2 (r=0.46m)</option>
+              <option value="b2">B2 (r=0.60m)</option>
+              <option value="g1">G1 (r=0.34m)</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld">渲染模式</label>
+            <select id="sel-render">
+              <option value="1">UE5 实时渲染</option>
+              <option value="0">极速无头</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="fld">仿真步进粒度（越小画面越细腻）</label>
+          <select id="sel-ticks">
+            <option value="2" selected>10 Hz 标准步进 (2 ticks · 速度平衡)</option>
+            <option value="1">20 Hz 丝滑步进 (1 tick · 画面更细腻)</option>
+            <option value="3">6.7 Hz 快进预览 (3 ticks · 推进更快)</option>
+          </select>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label class="fld" for="sel-clock">仿真时钟模式</label>
+            <select id="sel-clock">
+              <option value="step-locked" selected>等待决策</option>
+              <option value="realtime">真实同步</option>
+            </select>
+          </div>
+          <div>
+            <label class="fld" for="sel-track">公平评测协议 (Track)</label>
+            <select id="sel-track">
+              <option value="auto" selected>按任务默认</option>
+              <option value="track-a">Track A · 路口合法航点</option>
+              <option value="track-b">Track B · BEV走廊+地图</option>
+              <option value="track-c">Track C · 精确参考路线</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="fld" for="sel-method">导航方法</label>
+          <select id="sel-method"><option value="code-only">CoCo</option></select>
+          <div class="method-help" id="method-help"></div>
+        </div>
+        <div class="method-options">
+          <div id="instruction-control" hidden>
+            <label class="fld" for="method-instruction">英文路线指令（可选）</label>
+            <textarea id="method-instruction" maxlength="2000" placeholder="留空时根据任务路线生成"></textarea>
+          </div>
+          <div id="image-goal-control" hidden>
+            <label class="fld" for="method-images">按导航顺序选择目标图</label>
+            <input id="method-images" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+          </div>
+          <div id="semantic-control" hidden>
+            <label class="fld" for="semantic-layer">语义地图图层</label>
+            <select id="semantic-layer"><option value="risk">风险</option><option value="steppable">可踩踏</option>
+              <option value="preferred_area">优先通行</option><option value="">原始 RGB</option></select>
+            <button class="btn sm" id="btn-inspect">分析当前帧</button>
+          </div>
+          <div class="run-options" id="run-options">
+            <label><input id="chk-fast" type="checkbox" /> 快速评测</label>
+            <label title="默认开启，保证所有策略与 CoCo 使用同等精确的 RTK 位姿输入"><input id="chk-exact-pose" type="checkbox" checked /> 精确位姿 (RTK)</label>
+            <label title="勾选后一旦触发碰撞/越界等严重违规立即终止任务；默认关闭以便继续观察后续行为"><input id="chk-term-crit" type="checkbox" /> 严规即停</label>
+            <label id="shield-control" hidden><input id="chk-external-shield" type="checkbox" /> CoCo 护盾</label>
+            <label id="video-control" hidden><input id="chk-record-video" type="checkbox" /> 保存 MP4</label>
+          </div>
+          <div id="run-message" class="run-message" role="status" aria-live="polite"></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+          <button class="btn primary" id="btn-load-run">▶ 加载并运行</button>
+          <button class="btn warn" id="btn-pause">暂停</button>
+          <button class="btn" id="btn-step">单步推进</button>
+          <button class="btn" id="btn-reset">↺ 重新加载</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real-Time Social & Safety Scoreboard -->
+    <div class="card">
+      <div class="card-hd">
+        <div class="card-title">实时安全与社交评价指标</div>
+        <span class="pill emerald" id="eval-score-pill">100.0 分</span>
+      </div>
+      <div class="card-body">
+        <div class="metric-grid">
+          <div class="metric-box"><div class="k">个人空间侵入 (人·秒)</div><div class="v" id="m-ps" style="color:var(--emerald);">0.00</div></div>
+          <div class="metric-box"><div class="k">穿行群体次数</div><div class="v" id="m-grp" style="color:var(--emerald);">0</div></div>
+          <div class="metric-box"><div class="k">最小表面净距</div><div class="v" id="m-clr" style="color:var(--cyan);">-- m</div></div>
+          <div class="metric-box"><div class="k">近失碰 / 行人接触</div><div class="v" id="m-nm" style="color:var(--amber);">0 / 0</div></div>
+        </div>
+        <div class="event-feed" id="event-feed">
+          <div style="font-size:11px;color:var(--text-2);text-align:center;padding:8px;">暂无违规事件 · 合规通行中</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Vector Field Modulation Sliders -->
+    <div class="card" id="coap-tuning">
+      <div class="card-hd">
+        <div class="card-title">连续矢量场实时微调</div>
+        <button class="btn sm" id="btn-reset-sliders">恢复默认</button>
+      </div>
+      <div class="card-body">
+        <div class="slider-row">
+          <div class="slider-hd"><span>巡航速度倍率 <code>v_max_scale</code></span><code id="sv-vmax">1.00x</code></div>
+          <input type="range" id="sl-vmax" min="0.4" max="1.3" step="0.05" value="1.00">
+        </div>
+        <div class="slider-row">
+          <div class="slider-hd"><span>切向流形引导 <code>k_tangent</code></span><code id="sv-ktan">1.45</code></div>
+          <input type="range" id="sl-ktan" min="0.5" max="2.6" step="0.05" value="1.45">
+        </div>
+        <div class="slider-row">
+          <div class="slider-hd"><span>LiDAR SDF 边界刚度 <code>k_boundary</code></span><code id="sv-kbnd">1.85</code></div>
+          <input type="range" id="sl-kbnd" min="0.5" max="3.5" step="0.1" value="1.85">
+        </div>
+        <div class="slider-row">
+          <div class="slider-hd"><span>切向绕行环流 <code>w_vortex</code></span><code id="sv-wvor">1.35</code></div>
+          <input type="range" id="sl-wvor" min="0.0" max="2.8" step="0.05" value="1.35">
+        </div>
+        <div class="slider-row">
+          <div class="slider-hd"><span>社交舒适半径 <code>social_radius</code></span><code id="sv-rsoc">1.25 m</code></div>
+          <input type="range" id="sl-rsoc" min="0.6" max="2.4" step="0.05" value="1.25">
+        </div>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script src="/studio-assets/diagnostics.js"></script>
+<script src="/studio-assets/studio.js"></script>
+<script type="module" src="/i18n.mjs"></script>
+</body>
+</html>

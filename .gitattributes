@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.gz binary
+*.hdr binary
+*.glb binary
+*.dds binary
+assets/visual/**/*.usdc filter=lfs diff=lfs merge=lfs -text
+assets/visual/**/*.usdz filter=lfs diff=lfs merge=lfs -text
+assets/visual/people/textures/** filter=lfs diff=lfs merge=lfs -text
+assets/visual/street-kit/bistro/**/*.dds filter=lfs diff=lfs merge=lfs -text
+assets/visual/street-kit/bistro/**/*.png filter=lfs diff=lfs merge=lfs -text
+assets/visual/street-kit/bistro/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+assets/visual/street-kit/textures/** filter=lfs diff=lfs merge=lfs -text
+assets/visual/urban-kit/textures/** filter=lfs diff=lfs merge=lfs -text

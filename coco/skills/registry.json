@@ -1,0 +1,242 @@
+{
+  "skills": [
+    {
+      "name": "RouteGuidedCruiseSkill",
+      "priority": 10,
+      "category": "cruise",
+      "description": "Smooth route-backbone cruise with front-clearance tapering and gentle terminal docking.",
+      "source": "library/cruise/route_guided_cruise.py"
+    },
+    {
+      "name": "UrbanSpeedComplianceSkill",
+      "priority": 15,
+      "category": "cruise",
+      "description": "Enforces realistic urban slow-zone speed compliance (nightmarkets, markets, schools, plazas, dense corridors) from pure geometry and pedestrian density without starving long routes.",
+      "source": "library/cruise/urban_speed_compliance.py"
+    },
+    {
+      "name": "NaturalLegalExplorationSkill",
+      "priority": 18,
+      "category": "cruise",
+      "description": "In wide legal Track A/B corridors away from inferred roadways, enables smooth human-like stochasticity strictly inside the verified legal safe set.",
+      "source": "library/cruise/natural_legal_exploration.py"
+    },
+    {
+      "name": "CoarseCorridorSidewalkSkill",
+      "priority": 20,
+      "category": "corridor",
+      "description": "In coarse or waypoint-only BEV corridors, holds the true sidewalk alongside continuous building facades and prevents drifting into wide open roadways.",
+      "source": "library/corridor/coarse_corridor_sidewalk.py"
+    },
+    {
+      "name": "VisualRoadEdgeSidewalkSkill",
+      "priority": 22,
+      "category": "vision",
+      "description": "When RGB camera observes dark asphalt roadway on one lower flank and lighter paved sidewalk on the opposite flank inside a coarse BEV corridor, smoothly steers onto the paved sidewalk.",
+      "source": "library/vision/visual_road_edge_sidewalk.py"
+    },
+    {
+      "name": "RoadwayVehicleBarrierSkill",
+      "priority": 24,
+      "category": "corridor",
+      "description": "Monitors observed moving motor-vehicle traffic ahead and slows smoothly with expanded safety margin without pushing off sidewalks.",
+      "source": "library/corridor/roadway_vehicle_barrier.py"
+    },
+    {
+      "name": "OnlineSemanticAStarSkill",
+      "priority": 25,
+      "category": "geometry",
+      "description": "Follows the pure-sensor online 2D metric occupancy + 5-tier open-vocabulary semantic A* corridor with narrow-doorway unsealing and anisotropic anti-backtrack routing.",
+      "source": "library/geometry/online_semantic_astar.py"
+    },
+    {
+      "name": "SidewalkBoundaryMarginSkill",
+      "priority": 26,
+      "category": "corridor",
+      "description": "Maintains a safe cushion off close walls/NavMesh edges (<1.18m) while strictly refusing to push pedestrians off sidewalks into adjacent wide-open roadways.",
+      "source": "library/corridor/sidewalk_boundary_margin.py"
+    },
+    {
+      "name": "VisualCrosswalkSeekSkill",
+      "priority": 28,
+      "category": "corridor",
+      "description": "When RGB detects zebra crosswalk stripes inside a coarse/waypoint-only BEV corridor, steers laterally toward the stripe centroid so crossings stay strictly on painted crosswalks.",
+      "source": "library/corridor/visual_crosswalk_seek.py"
+    },
+    {
+      "name": "SemanticSurfaceGuardSkill",
+      "priority": 29,
+      "category": "vision",
+      "description": "Uses GPU open-vocabulary 5-tier traversability segmentation (SAN: crosswalk < sidewalk < road < unobserved < nature) with slope-immune depth veto to keep the robot on sidewalks/crosswalks and off lawns/flowerbeds.",
+      "source": "library/vision/semantic_surface_guard.py"
+    },
+    {
+      "name": "CrosswalkIntersectionTopologySkill",
+      "priority": 30,
+      "category": "traffic",
+      "description": "Locks onto native 640x720 Mapillary Vistas 65-class verified zebra crosswalk & sidewalk corridors with white-paint-gated close-range Bayesian semantic overwrite, real-world Sidewalk(1.00)<Crosswalk(1.40) hierarchy, edge-dominated medial bowl + interior-only intersection-core road-density repulsion, BEV white-stripe paint verification, exact intersection-box road extrapolation, crosswalk-exempt street curbs, and pure PED->HAZ directed edge-transition diode.",
+      "source": "library/traffic/crosswalk_intersection_topology.py"
+    },
+    {
+      "name": "CrosswalkCornerAlignmentSkill",
+      "priority": 31,
+      "category": "traffic",
+      "description": "Detects sharp (>24 deg) sidewalk-to-crosswalk or intersection corner bends in the near-field A* trajectory and tightens speed, corridor slack, and lookahead so multi-waypoint execution hugs the corner cleanly instead of clipping adjacent motor-road asphalt.",
+      "source": "library/traffic/crosswalk_corner_alignment.py"
+    },
+    {
+      "name": "AdverseWeatherSkill",
+      "priority": 32,
+      "category": "weather",
+      "description": "Reduces cruise speed and expands safety padding when traction drops or severe sensor dropout (>68% LiDAR dropout or GPS loss) indicates true rain, snow, or fog.",
+      "source": "library/weather/adverse_weather.py"
+    },
+    {
+      "name": "AntiLoopTopologicalSkill",
+      "priority": 33,
+      "category": "geometry",
+      "description": "Responds to pure-sensor spatial revisit loop detection or extreme outdoor detour ratios by elevating topological taboo weight and trajectory commitment to break sidewalk detour cycles cleanly.",
+      "source": "library/geometry/anti_loop_topological.py"
+    },
+    {
+      "name": "TurnAnticipationSkill",
+      "priority": 36,
+      "category": "geometry",
+      "description": "Pre-decelerates smoothly ahead of sharp corners and tightens lookahead without fighting coarse sidewalk offsets prematurely.",
+      "source": "library/geometry/turn_anticipation.py"
+    },
+    {
+      "name": "LongHorizonGapForesightSkill",
+      "priority": 38,
+      "category": "geometry",
+      "description": "Uses 6-14m LiDAR navigable corridor scanning to curve smoothly around real dead-ends, planters, and building blocks 3-6m early without ever swinging off curbless sidewalks into roadways.",
+      "source": "library/geometry/long_horizon_gap_foresight.py"
+    },
+    {
+      "name": "SidewalkClutterSlalomSkill",
+      "priority": 40,
+      "category": "geometry",
+      "description": "Detects static sidewalk encroachments early via near+long-horizon LiDAR cones and smoothly slaloms with curb-safe lateral excursion.",
+      "source": "library/geometry/sidewalk_clutter_slalom.py"
+    },
+    {
+      "name": "BlindOcclusionCreepSkill",
+      "priority": 44,
+      "category": "geometry",
+      "description": "Reduces speed cautiously near blind corners or parked vans while preserving active foresight or slalom tags.",
+      "source": "library/geometry/blind_occlusion_creep.py"
+    },
+    {
+      "name": "IndoorDoorwayPrecisionSkill",
+      "priority": 46,
+      "category": "geometry",
+      "description": "Zero-clip indoor doorway and furniture centering skill with 0.18m unsealed doorway corridor clearance, strong wall-centering cost, and zero lateral stochastic jitter.",
+      "source": "library/geometry/indoor_doorway_precision.py"
+    },
+    {
+      "name": "IndoorTerminalPrecisionSkill",
+      "priority": 47,
+      "category": "geometry",
+      "description": "Coordinates relaxed 0.12m doorway clearance and <1.4m indoor terminal precision approach without throttling open-hallway cruise speed, paired with narrow-ray LiDAR protection against wall-tunneling.",
+      "source": "library/geometry/indoor_terminal_precision.py"
+    },
+    {
+      "name": "CrossingFlowYieldSkill",
+      "priority": 56,
+      "category": "social",
+      "description": "Detects pedestrians crossing perpendicularly across the robot's path and smoothly slows or pauses so they pass cleanly ahead.",
+      "source": "library/social/crossing_flow_yield.py"
+    },
+    {
+      "name": "OncomingKeepRightSkill",
+      "priority": 60,
+      "category": "social",
+      "description": "Negotiates early keep-right (or safe wide flank) passing geometry with head-on oncoming pedestrians at 1.2-6.2m range.",
+      "source": "library/social/oncoming_keep_right.py"
+    },
+    {
+      "name": "OvertakeSlowWalkerSkill",
+      "priority": 64,
+      "category": "social",
+      "description": "Avoids tailgating inside personal space behind slower same-direction pedestrians by executing a polite wide flank pass.",
+      "source": "library/social/overtake_slow_walker.py"
+    },
+    {
+      "name": "FrontObstacleCourtesySkill",
+      "priority": 68,
+      "category": "social",
+      "description": "Predict pedestrian crossings in the robot frame and yield before entering an approaching pedestrian’s path.",
+      "source": "library/social/front_obstacle_courtesy.py"
+    },
+    {
+      "name": "FlankShoulderGuardSkill",
+      "priority": 70,
+      "category": "social",
+      "description": "Keep the shoulder clear and preserve a previous yield when a person moves inward alongside the front of the robot.",
+      "source": "library/social/flank_shoulder_guard.py"
+    },
+    {
+      "name": "StationaryCrowdGroupDetourSkill",
+      "priority": 72,
+      "category": "social",
+      "description": "Detour around groups and keep a consistent route-relative passing side when pedestrians walk abreast.",
+      "source": "library/social/stationary_crowd_group_detour.py"
+    },
+    {
+      "name": "FastCyclistEvadeSkill",
+      "priority": 76,
+      "category": "social",
+      "description": "High-priority (above generic courtesy) 9.5m-horizon fast cyclist evasion: actively sidesteps oncoming cyclists instead of freezing in their lane, and yields to crossing cyclists.",
+      "source": "library/social/fast_cyclist_evade.py"
+    },
+    {
+      "name": "WorkZoneAndWaterGuardSkill",
+      "priority": 82,
+      "category": "hazard",
+      "description": "Safely routes around visually detected construction cones/barriers using front-cone clearance and applies rare-VLM semantic side guidance when present.",
+      "source": "library/hazard/work_zone_and_water_guard.py"
+    },
+    {
+      "name": "PredictivePassingSkill",
+      "priority": 83,
+      "category": "social",
+      "description": "Choose a traversable passing corridor using predicted separation, ground risk and side continuity.",
+      "source": "library/social/predictive_passing.py"
+    },
+    {
+      "name": "BottleneckYieldSkill",
+      "priority": 84,
+      "category": "social",
+      "description": "Wait when a moving person closes all comfortable passages, then reassess on new observations.",
+      "source": "library/social/bottleneck_yield.py"
+    },
+    {
+      "name": "CrosswalkRuleSkill",
+      "priority": 90,
+      "category": "traffic",
+      "description": "Keep existing pedestrian and curb holds while resolving lights, signs and cross traffic.",
+      "source": "library/traffic/crosswalk_rule.py"
+    },
+    {
+      "name": "AntiOscillationBreakoutSkill",
+      "priority": 95,
+      "category": "recovery",
+      "description": "Detects sustained oscillation/revisit loops (never near humans or into inferred roadways!) and breaks out cleanly via taboo memory, legal-set stochasticity, and deep 6-14m sidewalk gap commitment.",
+      "source": "library/recovery/anti_oscillation_breakout.py"
+    },
+    {
+      "name": "OnlineDeadEndEscapeSkill",
+      "priority": 96,
+      "category": "recovery",
+      "description": "Commits deterministically to the pure-sensor online A* detour corridor with exterior-void suppression and crisp in-place pivot escaping wall-traps and multi-room dead-ends.",
+      "source": "library/recovery/online_dead_end_escape.py"
+    },
+    {
+      "name": "SmartSafeRecoverySkill",
+      "priority": 100,
+      "category": "recovery",
+      "description": "Turn away from stationary flank conflicts under braking. Request a short separation step only after the pedestrian is behind the shoulder.",
+      "source": "library/recovery/smart_safe_recovery.py"
+    }
+  ]
+}
